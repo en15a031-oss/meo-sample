@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEO対策でお店の集客を劇的に変える | MapRise</title>
+  <meta name="description" content="Googleマップの上位表示で新規顧客を自動集客。MEO対策の専門家がお店のビジビリティを最大化します。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-900: #1E3A8A;
+      --blue-800: #1E40AF;
+      --blue-700: #1D4ED8;
+      --blue-600: #2563EB;
+      --blue-500: #3B82F6;
+      --blue-400: #60A5FA;
+      --blue-300: #93C5FD;
+      --blue-100: #DBEAFE;
+      --blue-50:  #EFF6FF;
+      --dark:     #0F172A;
+      --dark-2:   #1E293B;
+      --gray-700: #374151;
+      --gray-500: #6B7280;
+      --gray-300: #D1D5DB;
+      --gray-100: #F3F4F6;
+      --white:    #FFFFFF;
+      --accent:   #F59E0B;
+      --green:    #10B981;
+      --red:      #EF4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      padding: 12px 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-400));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .logo-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      transition: color 0.3s;
+    }
+
+    header.scrolled .logo-text { color: var(--blue-700); }
+
+    nav { display: flex; align-items: center; gap: 32px; }
+
+    nav a {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    header.scrolled nav a { color: var(--gray-700); }
+    nav a:hover { color: var(--blue-400); }
+    header.scrolled nav a:hover { color: var(--blue-600); }
+
+    .btn-cta-header {
+      background: var(--accent);
+      color: var(--dark) !important;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      font-size: 0.82rem !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .btn-cta-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245,158,11,0.4) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+      display: block;
+    }
+
+    header.scrolled .hamburger span { background: var(--dark); }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+
+    .mobile-menu.open { transform: translateX(0); }
+
+    .mobile-menu a {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover { color: var(--blue-400); }
+
+    .mobile-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 2rem;
+      color: var(--white);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-800) 40%, var(--blue-700) 100%);
+    }
+
+    .hero-bg-circles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-circle-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+    .hero-circle-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+    .hero-circle-3 { width: 200px; height: 200px; top: 30%; right: 20%; background: rgba(96,165,250,0.08); }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 120px 40px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(96,165,250,0.2);
+      border: 1px solid rgba(96,165,250,0.4);
+      color: var(--blue-300);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue-400);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--white);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.4s forwards;
+    }
+
+    .hero h1 .accent { color: var(--accent); }
+    .hero h1 .blue-light { color: var(--blue-300); }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 40px;
+      line-height: 1.9;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.6s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.8s forwards;
+    }
+
+    .btn-primary-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 18px 36px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(245,158,11,0.4);
+    }
+
+    .btn-primary-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(245,158,11,0.5);
+    }
+
+    .btn-primary-hero .arrow { font-size: 1.1rem; }
+
+    .hero-note {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+    }
+
+    /* Hero Right: Map mockup */
+    .hero-visual {
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.6s forwards;
+    }
+
+    .map-mockup {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    }
+
+    .map-header {
+      background: var(--gray-100);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--gray-300);
+    }
+
+    .map-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .map-search {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .map-body {
+      padding: 16px;
+      background: #E8F0FE;
+      min-height: 180px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 160px;
+      /* Unsplash License: free for commercial use, no attribution required */
+      background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-road-h {
+      position: absolute;
+      height: 8px;
+      background: rgba(255,255,255,0.6);
+      top: 50%; left: 0; right: 0;
+      transform: translateY(-50%);
+      display: none;
+    }
+
+    .map-road-v {
+      position: absolute;
+      width: 8px;
+      background: rgba(255,255,255,0.6);
+      top: 0; bottom: 0; left: 40%;
+      display: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      top: 30%; left: 38%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-pin-dot {
+      width: 20px; height: 20px;
+      background: var(--red);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .map-pin-shadow {
+      width: 8px; height: 4px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 50%;
+      margin-top: 2px;
+    }
+
+    .map-results {
+      padding: 0;
+    }
+
+    .map-result-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #F0F0F0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+
+    .map-result-item:last-child { border-bottom: none; }
+    .map-result-item:first-child { background: #FFF8E1; }
+
+    .result-rank {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .rank-1 { background: var(--accent); color: var(--dark); }
+    .rank-2 { background: var(--gray-300); color: var(--gray-700); }
+    .rank-3 { background: #CD7F32; color: white; font-size: 0.65rem; }
+
+    .result-info { flex: 1; }
+
+    .result-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .result-meta {
+      font-size: 0.68rem;
+      color: var(--gray-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-stars { color: var(--accent); font-size: 0.65rem; }
+
+    .rank-up-badge {
+      background: #DCFCE7;
+      color: var(--green);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    /* ===== PAIN POINTS ===== */
+    .pain {
+      background: var(--dark);
+      padding: 80px 40px;
+    }
+
+    .pain-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pain-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .pain-title .red { color: #FCA5A5; }
+
+    .pain-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 56px;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pain-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .pain-icon {
+      font-size: 0.7rem;
+      color: var(--blue-400);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .pain-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .pain-text span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+    }
+
+    .pain-arrow {
+      text-align: center;
+      padding: 40px 0 0;
+      font-size: 2rem;
+      color: var(--blue-400);
+    }
+
+    .pain-solution {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .pain-solution-text {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 8px;
+    }
+
+    /* ===== WHAT IS MEO ===== */
+    .what {
+      background: var(--blue-50);
+      padding: 100px 40px;
+    }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      margin-bottom: 60px;
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .what-visual {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 8px 40px rgba(37,99,235,0.1);
+    }
+
+    .search-demo {
+      background: var(--gray-100);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .search-bar {
+      background: var(--white);
+      border: 2px solid var(--blue-500);
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .search-icon { font-size: 1rem; }
+
+    .meo-pack {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .meo-pack-header {
+      background: var(--blue-50);
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      color: var(--blue-700);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .meo-pack-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid #F0F0F0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meo-pack-item:last-child { border-bottom: none; }
+    .meo-pack-item.highlight { background: #FFFBEB; }
+
+    .meo-num {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .meo-num-1 { background: var(--accent); color: var(--dark); }
+    .meo-num-2 { background: #C0C0C0; color: var(--dark); }
+    .meo-num-3 { background: #CD7F32; color: white; }
+
+    .meo-name { font-size: 0.8rem; font-weight: 700; flex: 1; }
+    .meo-tag {
+      font-size: 0.65rem;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-weight: 700;
+    }
+
+    .vs-badge {
+      text-align: center;
+      padding: 12px 0 8px;
+    }
+
+    .vs-text {
+      display: inline-block;
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 20px;
+      border-radius: 100px;
+    }
+
+    .what-text p {
+      font-size: 0.9rem;
+      color: var(--gray-700);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .what-points {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .what-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.06);
+    }
+
+    .what-point-icon {
+      width: 36px; height: 36px;
+      background: transparent;
+      border: 1px solid var(--blue-300);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--blue-500);
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    .what-point-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .what-point-text span {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+
+    /* ===== NUMBERS ===== */
+    .numbers {
+      background: linear-gradient(135deg, var(--blue-800), var(--blue-600));
+      padding: 80px 40px;
+    }
+
+    .numbers-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .number-item {
+      text-align: center;
+      padding: 40px 20px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .number-item:last-child { border-right: none; }
+
+    .number-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .number-val .unit { font-size: 1.2rem; font-weight: 400; }
+
+    .number-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ===== SERVICES ===== */
+    .services { background: var(--white); padding: 100px 40px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      border: 1px solid var(--gray-300);
+      border-radius: 12px;
+      padding: 36px 28px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue-600), var(--blue-400));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(37,99,235,0.12);
+      border-color: var(--blue-300);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      background: transparent;
+      border: 1px solid var(--blue-200);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue-500);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+
+    .service-desc {
+      font-size: 0.83rem;
+      color: var(--gray-500);
+      line-height: 1.9;
+    }
+
+    /* ===== RESULTS ===== */
+    .results { background: var(--gray-100); padding: 100px 40px; }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .result-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .result-tag {
+      display: inline-block;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .result-before-after {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .result-before, .result-after {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .result-before { background: #FEF2F2; }
+    .result-after { background: #F0FDF4; }
+
+    .result-before-label, .result-after-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .result-before-label { color: var(--red); }
+    .result-after-label { color: var(--green); }
+
+    .result-before-val, .result-after-val {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .result-before-val { color: var(--red); }
+    .result-after-val { color: var(--green); }
+
+    .result-before-unit, .result-after-unit {
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+
+    .result-arrow-badge {
+      width: 32px; height: 32px;
+      background: var(--blue-600);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .result-desc {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      line-height: 1.8;
+    }
+
+    .result-period {
+      font-size: 0.72rem;
+      color: var(--gray-500);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gray-300);
+    }
+
+    /* ===== PROCESS ===== */
+    .process { background: var(--white); padding: 100px 40px; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue-600), var(--blue-300));
+    }
+
+    .process-step { padding: 0 16px; text-align: center; }
+
+    .step-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    }
+
+    .step-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .step-desc {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      line-height: 1.8;
+    }
+
+    /* ===== PRICING ===== */
+    .pricing { background: var(--blue-50); padding: 100px 40px; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-radius: 16px;
+      padding: 40px 32px;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(37,99,235,0.12); }
+
+    .pricing-card.featured {
+      background: linear-gradient(135deg, var(--blue-800), var(--blue-600));
+      border-color: transparent;
+      transform: scale(1.04);
+    }
+
+    .pricing-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .pricing-plan { font-size: 0.8rem; font-weight: 700; color: var(--blue-600); letter-spacing: 0.1em; margin-bottom: 8px; }
+    .pricing-card.featured .pricing-plan { color: var(--blue-300); }
+
+    .pricing-name { font-size: 1.2rem; font-weight: 900; margin-bottom: 4px; }
+    .pricing-card.featured .pricing-name { color: var(--white); }
+
+    .pricing-desc { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 28px; }
+    .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.55); }
+
+    .pricing-price { font-family: 'Inter', sans-serif; font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+    .pricing-card.featured .pricing-price { color: var(--white); }
+    .pricing-price small { font-family: 'Noto Sans JP', sans-serif; font-size: 0.8rem; color: var(--gray-500); font-weight: 400; }
+    .pricing-card.featured .pricing-price small { color: rgba(255,255,255,0.5); }
+
+    .pricing-period { font-size: 0.75rem; color: var(--gray-500); margin-bottom: 28px; }
+    .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.45); }
+
+    .pricing-features { list-style: none; margin-bottom: 32px; }
+
+    .pricing-features li {
+      font-size: 0.83rem;
+      color: var(--gray-700);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.1); }
+
+    .pricing-features li::before { content: '✓'; color: var(--blue-500); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+    .pricing-card.featured .pricing-features li::before { color: var(--blue-300); }
+
+    .btn-pricing {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-pricing-outline {
+      border: 2px solid var(--blue-600);
+      color: var(--blue-600);
+    }
+
+    .btn-pricing-outline:hover { background: var(--blue-600); color: var(--white); }
+
+    .btn-pricing-fill {
+      background: var(--accent);
+      color: var(--dark);
+      box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+    }
+
+    .btn-pricing-fill:hover { background: #D97706; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { background: var(--white); padding: 100px 40px; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+
+    .testimonial-stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 12px; }
+
+    .testimonial-text { font-size: 0.85rem; color: var(--gray-700); line-height: 2; margin-bottom: 24px; }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-300);
+    }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-size: 0.85rem; font-weight: 700; }
+    .author-info { font-size: 0.72rem; color: var(--gray-500); }
+
+    /* ===== FAQ ===== */
+    .faq { background: var(--gray-100); padding: 100px 40px; }
+
+    .faq-list { max-width: 760px; margin: 0 auto; }
+
+    .faq-item { background: var(--white); border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      gap: 16px;
+    }
+
+    .faq-q-text { font-size: 0.9rem; font-weight: 700; color: var(--dark); font-family: 'Noto Sans JP', sans-serif; }
+
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--blue-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-600);
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue-600); color: var(--white); }
+
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+
+    .faq-a-inner {
+      padding: 0 24px 20px;
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      line-height: 2;
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      padding: 100px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+    .cta h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .cta h2 .accent { color: var(--accent); }
+
+    .cta p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 48px;
+      line-height: 1.9;
+    }
+
+    .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .btn-cta-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 18px 40px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(245,158,11,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-cta-main:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(245,158,11,0.5); }
+
+    .btn-cta-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      padding: 18px 40px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-cta-sub:hover { border-color: var(--blue-300); color: var(--blue-300); }
+
+    .cta-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 20px; }
+
+    /* ===== CONTACT ===== */
+    .contact { background: var(--dark-2); padding: 100px 40px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+    }
+
+    .contact-info h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+    .contact-info p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 2; margin-bottom: 32px; }
+
+    .contact-detail { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-detail-item { display: flex; align-items: flex-start; gap: 12px; }
+
+    .contact-detail-icon { font-size: 0.6rem; color: var(--blue-400); margin-top: 4px; flex-shrink: 0; }
+
+    .contact-detail-text { font-size: 0.83rem; color: rgba(255,255,255,0.55); }
+    .contact-detail-text strong { display: block; color: var(--blue-400); font-size: 0.72rem; letter-spacing: 0.1em; margin-bottom: 2px; font-weight: 500; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group label { font-size: 0.75rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); }
+    .form-group label .req { color: var(--accent); margin-left: 4px; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--blue-500); }
+
+    .form-group select option { background: var(--dark-2); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .btn-submit {
+      background: var(--accent);
+      color: var(--dark);
+      border: none;
+      padding: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Noto Sans JP', sans-serif;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-submit:hover { background: #D97706; transform: translateY(-2px); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--dark); padding: 48px 40px 24px; }
+
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .footer-desc { font-size: 0.78rem; color: rgba(255,255,255,0.3); max-width: 280px; line-height: 1.9; }
+
+    .footer-links { display: flex; gap: 32px; flex-wrap: wrap; }
+
+    .footer-link-group h4 { font-size: 0.72rem; color: var(--blue-400); letter-spacing: 0.1em; margin-bottom: 12px; font-weight: 500; }
+
+    .footer-link-group a { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.35); text-decoration: none; margin-bottom: 8px; transition: color 0.3s; }
+    .footer-link-group a:hover { color: var(--blue-400); }
+
+    .footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { max-width: 480px; margin: 0 auto; }
+      .pain-grid { grid-template-columns: 1fr 1fr; }
+      .what-grid { grid-template-columns: 1fr; gap: 40px; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .number-item:nth-child(2) { border-right: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .process-steps::before { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+      .pricing-card.featured { transform: none; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 14px 20px; }
+      nav { display: none; }
+      .hamburger { display: flex; }
+      section, .numbers, .pain, .cta, .contact { padding: 70px 20px; }
+      .hero-content { padding: 100px 20px 70px; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="#what" onclick="closeMobile()">MEOとは</a>
+  <a href="#services" onclick="closeMobile()">サービス</a>
+  <a href="#results" onclick="closeMobile()">導入実績</a>
+  <a href="#pricing" onclick="closeMobile()">料金</a>
+  <a href="#contact" onclick="closeMobile()">お問い合わせ</a>
+</div>
+
+<!-- Header -->
+<header id="header">
+  <a href="#" class="logo">
+    <div class="logo-icon">M</div>
+    <span class="logo-text">MapRise</span>
+  </a>
+  <nav>
+    <a href="#what">MEOとは</a>
+    <a href="#services">サービス</a>
+    <a href="#results">導入実績</a>
+    <a href="#pricing">料金</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="btn-cta-header">無料相談を予約</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-circles">
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+    <div class="hero-circle hero-circle-3"></div>
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">MEO対策の専門家</div>
+      <h1>
+        Googleマップで<br>
+        <span class="accent">1位表示</span>を獲得し、<br>
+        <span class="blue-light">新規顧客を</span>自動集客
+      </h1>
+      <p class="hero-sub">
+        検索上位に表示されるだけで、広告費をかけずに<br>
+        毎月安定した新規顧客が来店するように。<br>
+        MEO対策の専門家が貴店の集客を最大化します。
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary-hero">
+          無料相談・お見積もりはこちら
+          <span class="arrow">→</span>
+        </a>
+        <p class="hero-note">※ 相談・見積もり完全無料 / 強引な営業は一切行いません</p>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="map-mockup">
+        <div class="map-header">
+          <div class="map-dot" style="background:#FF5F57"></div>
+          <div class="map-dot" style="background:#FEBC2E"></div>
+          <div class="map-dot" style="background:#28C840"></div>
+          <div class="map-search">
+            🔍 &nbsp;近くの歯科クリニック
+          </div>
+        </div>
+        <div class="map-body">
+          <div class="map-placeholder">
+            <div class="map-road-h"></div>
+            <div class="map-road-v"></div>
+            <div class="map-pin">
+              <div class="map-pin-dot"></div>
+              <div class="map-pin-shadow"></div>
+            </div>
+          </div>
+        </div>
+        <div class="map-results">
+          <div class="map-result-item">
+            <div class="result-rank rank-1">1</div>
+            <div class="result-info">
+              <div class="result-name">○○歯科クリニック</div>
+              <div class="result-meta">
+                <span class="result-stars">★★★★★</span>
+                4.8 (312件)
+                <span class="rank-up-badge">↑ 1位獲得</span>
+              </div>
+            </div>
+          </div>
+          <div class="map-result-item">
+            <div class="result-rank rank-2">2</div>
+            <div class="result-info">
+              <div class="result-name">△△デンタルオフィス</div>
+              <div class="result-meta"><span class="result-stars">★★★★</span> 4.2 (128件)</div>
+            </div>
+          </div>
+          <div class="map-result-item">
+            <div class="result-rank rank-3">3</div>
+            <div class="result-info">
+              <div class="result-name">□□歯科医院</div>
+              <div class="result-meta"><span class="result-stars">★★★★</span> 4.0 (87件)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pain Points -->
+<div class="pain">
+  <div class="pain-inner">
+    <h2 class="pain-title reveal">
+      こんな<span class="red">お悩み</span>はありませんか？
+    </h2>
+    <p class="pain-sub reveal">多くの店舗オーナー様が抱えるMEO対策前の課題</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-icon">◆</div>
+        <div class="pain-text">
+          <strong>Googleマップで上位に出てこない</strong>
+          <span>競合他社が上位を独占しており、潜在顧客に見つけてもらえない</span>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-1">
+        <div class="pain-icon">◆</div>
+        <div class="pain-text">
+          <strong>広告費が高くて費用対効果が悪い</strong>
+          <span>リスティング広告に毎月多額の費用をかけているが、成果が見えない</span>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <div class="pain-icon">◆</div>
+        <div class="pain-text">
+          <strong>新規顧客が全然増えない</strong>
+          <span>既存顧客への依存が高く、新規集客の方法が見つからない</span>
+        </div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">◆</div>
+        <div class="pain-text">
+          <strong>何から手をつければいいかわからない</strong>
+          <span>MEO対策の重要性はわかるが、専門知識がなくて対応できない</span>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-1">
+        <div class="pain-icon">◆</div>
+        <div class="pain-text">
+          <strong>運営が忙しく対策する時間がない</strong>
+          <span>Googleビジネスプロフィールの更新や管理に時間が割けない</span>
+        </div>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <div class="pain-icon">◆</div>
+        <div class="pain-text">
+          <strong>効果測定・分析のやり方がわからない</strong>
+          <span>施策を打っても、何が効果的だったのかが判断できない</span>
+        </div>
+      </div>
+    </div>
+    <div class="pain-arrow reveal">↓</div>
+    <div class="pain-solution reveal">
+      <span class="pain-solution-text">
+        すべてMapRiseにお任せください。プロが解決します。
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- What is MEO -->
+<section class="what" id="what">
+  <div class="section-inner">
+    <div class="what-grid">
+      <div class="what-visual reveal">
+        <div class="search-demo">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            渋谷 歯医者 おすすめ
+          </div>
+        </div>
+        <p style="font-size:0.72rem; color:var(--gray-500); margin-bottom:10px; padding:0 4px;">
+          Googleマップ上位3枠（ローカルパック）
+        </p>
+        <div class="meo-pack">
+          <div class="meo-pack-header">📍 Googleマップ 検索結果</div>
+          <div class="meo-pack-item highlight">
+            <div class="meo-num meo-num-1">1</div>
+            <div class="meo-name">○○歯科クリニック ★4.8</div>
+            <span class="meo-tag">MEO対策済み</span>
+          </div>
+          <div class="meo-pack-item">
+            <div class="meo-num meo-num-2">2</div>
+            <div class="meo-name">△△デンタル ★4.2</div>
+          </div>
+          <div class="meo-pack-item">
+            <div class="meo-num meo-num-3">3</div>
+            <div class="meo-name">□□歯科医院 ★4.0</div>
+          </div>
+        </div>
+        <div class="vs-badge">
+          <span class="vs-text">上位3枠に入るかどうかで集客数が10倍変わる</span>
+        </div>
+      </div>
+      <div class="what-text">
+        <div class="section-label reveal">What is MEO?</div>
+        <h2 class="section-title reveal">MEO対策とは何か</h2>
+        <p class="section-sub reveal">Map Engine Optimizationの略</p>
+        <p class="reveal">
+          MEO（マップエンジン最適化）とは、Googleマップ上で自店舗を上位に
+          表示させるための施策です。「渋谷 歯医者」のように地名＋業種で
+          検索したとき、上位3枠（ローカルパック）に表示されることを目指します。
+        </p>
+        <p class="reveal">
+          スマートフォンでの検索行動の約60%がGoogleマップを経由しているとも言われており、
+          上位表示を獲得することは、広告費をかけずに毎月安定した
+          新規顧客を獲得することに直結します。
+        </p>
+        <div class="what-points">
+          <div class="what-point reveal">
+            <div class="what-point-icon">01</div>
+            <div class="what-point-text">
+              <strong>広告費ゼロで継続的に集客</strong>
+              <span>一度上位表示されれば、広告費をかけずに集客が続く</span>
+            </div>
+          </div>
+          <div class="what-point reveal reveal-delay-1">
+            <div class="what-point-icon">02</div>
+            <div class="what-point-text">
+              <strong>高い購買意欲のユーザーに届く</strong>
+              <span>「今すぐ行きたい」ユーザーが検索するため成約率が高い</span>
+            </div>
+          </div>
+          <div class="what-point reveal reveal-delay-2">
+            <div class="what-point-icon">03</div>
+            <div class="what-point-text">
+              <strong>最短1ヶ月で効果が出始める</strong>
+              <span>SEOと比べて短期間で成果が現れやすい施策</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Numbers -->
+<div class="numbers">
+  <div class="numbers-grid">
+    <div class="number-item reveal">
+      <div class="number-val"><span class="count" data-target="520">0</span><span class="unit">+</span></div>
+      <div class="number-label">累計導入店舗数</div>
+    </div>
+    <div class="number-item reveal reveal-delay-1">
+      <div class="number-val"><span class="count" data-target="94">0</span><span class="unit">%</span></div>
+      <div class="number-label">3ヶ月以内の上位3位達成率</div>
+    </div>
+    <div class="number-item reveal reveal-delay-2">
+      <div class="number-val"><span class="count" data-target="3">0</span><span class="unit">倍</span></div>
+      <div class="number-label">平均来店数増加率</div>
+    </div>
+    <div class="number-item reveal reveal-delay-3">
+      <div class="number-val"><span class="count" data-target="8">0</span><span class="unit">年</span></div>
+      <div class="number-label">MEO対策専業年数</div>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-label reveal">Services</div>
+    <h2 class="section-title reveal">サービス内容</h2>
+    <p class="section-sub reveal">上位表示に必要な施策をすべてワンストップで対応</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">I</div>
+        <div class="service-name">Googleビジネスプロフィール最適化</div>
+        <p class="service-desc">
+          店舗情報・写真・カテゴリ・属性などを徹底的に最適化。
+          Googleのアルゴリズムが評価する項目を網羅的に設定します。
+        </p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">II</div>
+        <div class="service-name">クチコミ獲得・管理サポート</div>
+        <p class="service-desc">
+          高評価クチコミを自然に増やす仕組みを構築。
+          ネガティブなクチコミへの適切な返信対応もサポートします。
+        </p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">III</div>
+        <div class="service-name">投稿・コンテンツ運用代行</div>
+        <p class="service-desc">
+          Googleマップの投稿機能を活用し、最新情報・
+          キャンペーン情報を定期的に発信。鮮度を維持します。
+        </p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">IV</div>
+        <div class="service-name">キーワード戦略立案</div>
+        <p class="service-desc">
+          競合調査と検索ボリュームデータを元に、
+          狙うべきキーワードを選定。効率的な上位表示を目指します。
+        </p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">V</div>
+        <div class="service-name">効果測定・月次レポート</div>
+        <p class="service-desc">
+          表示回数・クリック数・電話タップ数など
+          重要指標を毎月レポートで提出。改善施策を継続的に実施。
+        </p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">VI</div>
+        <div class="service-name">専任担当者サポート</div>
+        <p class="service-desc">
+          担当者が毎月オンラインMTGで進捗を報告。
+          お客様の状況に合わせた個別提案を継続的に行います。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="results" id="results">
+  <div class="section-inner">
+    <div class="section-label reveal">Results</div>
+    <h2 class="section-title reveal">導入実績</h2>
+    <p class="section-sub reveal">実際の導入店舗の成果（一部抜粋）</p>
+    <div class="results-grid">
+      <div class="result-card reveal">
+        <span class="result-tag">歯科クリニック / 東京都</span>
+        <div class="result-before-after">
+          <div class="result-before">
+            <div class="result-before-label">BEFORE</div>
+            <div class="result-before-val">12<span class="result-before-unit">位</span></div>
+          </div>
+          <div class="result-arrow-badge">→</div>
+          <div class="result-after">
+            <div class="result-after-label">AFTER</div>
+            <div class="result-after-val">1<span class="result-after-unit">位</span></div>
+          </div>
+        </div>
+        <p class="result-desc">
+          導入前は12位圏外で新規患者がほぼゼロ。
+          MEO対策開始から2ヶ月で1位を達成。
+          月間新規患者数が3.2倍に増加しました。
+        </p>
+        <p class="result-period">対策期間：2ヶ月</p>
+      </div>
+      <div class="result-card reveal reveal-delay-1">
+        <span class="result-tag">整骨院 / 大阪府</span>
+        <div class="result-before-after">
+          <div class="result-before">
+            <div class="result-before-label">BEFORE</div>
+            <div class="result-before-val">8<span class="result-before-unit">位</span></div>
+          </div>
+          <div class="result-arrow-badge">→</div>
+          <div class="result-after">
+            <div class="result-after-label">AFTER</div>
+            <div class="result-after-val">2<span class="result-after-unit">位</span></div>
+          </div>
+        </div>
+        <p class="result-desc">
+          地域最多の競合がひしめく中、わずか6週間で
+          上位3位圏内を達成。月間予約数が2.8倍になり
+          スタッフを新たに採用するほどに。
+        </p>
+        <p class="result-period">対策期間：6週間</p>
+      </div>
+      <div class="result-card reveal reveal-delay-2">
+        <span class="result-tag">美容サロン / 神奈川県</span>
+        <div class="result-before-after">
+          <div class="result-before">
+            <div class="result-before-label">BEFORE</div>
+            <div class="result-before-val">20<span class="result-before-unit">位+</span></div>
+          </div>
+          <div class="result-arrow-badge">→</div>
+          <div class="result-after">
+            <div class="result-after-label">AFTER</div>
+            <div class="result-after-val">3<span class="result-after-unit">位</span></div>
+          </div>
+        </div>
+        <p class="result-desc">
+          開業から1年間圏外が続いていたが、
+          MEO対策で3ヶ月後に3位を達成。
+          Instagram広告と組み合わせ集客コストを60%削減。
+        </p>
+        <p class="result-period">対策期間：3ヶ月</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+  <div class="section-inner">
+    <div class="section-label reveal">Flow</div>
+    <h2 class="section-title reveal">ご利用の流れ</h2>
+    <p class="section-sub reveal">お問い合わせから最短3営業日でスタートできます</p>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-circle">01</div>
+        <div class="step-title">無料相談</div>
+        <p class="step-desc">フォームまたはお電話で現状のお悩みをヒアリング。完全無料です。</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-circle">02</div>
+        <div class="step-title">現状分析・提案</div>
+        <p class="step-desc">競合調査・現状分析を実施。最適な施策プランをご提案します。</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-circle">03</div>
+        <div class="step-title">契約・初期設定</div>
+        <p class="step-desc">Googleビジネスプロフィールの最適化・初期設定を完了させます。</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-circle">04</div>
+        <div class="step-title">継続運用</div>
+        <p class="step-desc">投稿・クチコミ管理・分析を毎月実施。順位を維持・向上させます。</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-circle">05</div>
+        <div class="step-title">月次レポート</div>
+        <p class="step-desc">成果をレポートで毎月報告。次月の改善施策をご提案します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-label reveal">Pricing</div>
+    <h2 class="section-title reveal">料金プラン</h2>
+    <p class="section-sub reveal">すべてのプランで初月30日間返金保証付き</p>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">LIGHT PLAN</div>
+        <div class="pricing-name">ライト</div>
+        <p class="pricing-desc">まずは試してみたい方へ</p>
+        <div class="pricing-price">¥29,800 <small>/月</small></div>
+        <p class="pricing-period">税込 / 最低契約3ヶ月</p>
+        <ul class="pricing-features">
+          <li>Googleビジネスプロフィール最適化</li>
+          <li>月2回の投稿代行</li>
+          <li>クチコミ返信サポート</li>
+          <li>月次レポート提出</li>
+          <li style="opacity:0.35">キーワード戦略立案</li>
+          <li style="opacity:0.35">専任担当者MTG</li>
+        </ul>
+        <a href="#contact" class="btn-pricing btn-pricing-outline">このプランで始める</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <div class="pricing-badge">MOST POPULAR</div>
+        <div class="pricing-plan">STANDARD PLAN</div>
+        <div class="pricing-name">スタンダード</div>
+        <p class="pricing-desc">本格的に集客を強化したい方へ</p>
+        <div class="pricing-price">¥49,800 <small>/月</small></div>
+        <p class="pricing-period">税込 / 最低契約3ヶ月</p>
+        <ul class="pricing-features">
+          <li>Googleビジネスプロフィール最適化</li>
+          <li>月4回の投稿代行</li>
+          <li>クチコミ獲得・返信サポート</li>
+          <li>月次レポート提出</li>
+          <li>キーワード戦略立案</li>
+          <li>月1回 専任担当者MTG</li>
+        </ul>
+        <a href="#contact" class="btn-pricing btn-pricing-fill">このプランで始める</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <div class="pricing-plan">PREMIUM PLAN</div>
+        <div class="pricing-name">プレミアム</div>
+        <p class="pricing-desc">複数店舗・最速で成果を出したい方へ</p>
+        <div class="pricing-price">¥89,800 <small>/月</small></div>
+        <p class="pricing-period">税込 / 最低契約3ヶ月</p>
+        <ul class="pricing-features">
+          <li>Googleビジネスプロフィール最適化</li>
+          <li>月8回の投稿代行</li>
+          <li>クチコミ獲得・返信サポート</li>
+          <li>詳細分析レポート（週次）</li>
+          <li>競合対策キーワード戦略</li>
+          <li>月2回 専任担当者MTG</li>
+        </ul>
+        <a href="#contact" class="btn-pricing btn-pricing-outline">このプランで始める</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-label reveal">Testimonials</div>
+    <h2 class="section-title reveal">お客様の声</h2>
+    <p class="section-sub reveal">実際にご利用いただいたオーナー様からのご意見</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          開業して3年、ずっと新規患者の獲得に悩んでいました。
+          MapRiseに依頼してから2ヶ月で1位を達成。
+          今では月30件以上の新規問い合わせが来ています。
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">T</div>
+          <div>
+            <div class="author-name">田中 誠一 様</div>
+            <div class="author-info">歯科クリニック院長 / 東京都</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          広告費を月20万かけていたのに効果が薄く、
+          MapRiseに切り替えたところ月5万円で
+          広告時代の2倍以上の集客になりました。費用対効果が段違いです。
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">鈴木 健太 様</div>
+            <div class="author-info">整骨院オーナー / 大阪府</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          レポートがわかりやすく、毎月の成果が
+          数字で見えるので安心できます。担当者の方も
+          丁寧で、疑問にすぐ答えてくれます。継続して依頼しています。
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">Y</div>
+          <div>
+            <div class="author-name">吉田 裕子 様</div>
+            <div class="author-info">美容サロンオーナー / 神奈川県</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-label reveal">FAQ</div>
+    <h2 class="section-title reveal">よくある質問</h2>
+    <p class="section-sub reveal">ご不明な点はお気軽にお問い合わせください</p>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">効果が出るまでどのくらいかかりますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            業種・地域・競合状況によって異なりますが、多くの場合、
+            対策開始から1〜3ヶ月以内に順位の改善が見られます。
+            3ヶ月以内の上位3位達成率は94%を誇っており、
+            初月から効果を感じていただけるケースも多くあります。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Googleビジネスプロフィールをまだ作っていませんが大丈夫ですか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            まったく問題ありません。Googleビジネスプロフィールの
+            新規作成・オーナー登録から一緒にサポートします。
+            むしろ初期設定を正しく行うことが上位表示の第一歩ですので、
+            プロが最初から設定することで効果が出やすくなります。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">契約期間の縛りはありますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            最低契約期間は3ヶ月となっております。
+            これはMEO対策の効果が安定して現れるまでに
+            一定の期間が必要なためです。3ヶ月以降は1ヶ月単位で
+            継続いただけます。また、初月30日間の返金保証もございますので
+            安心してお試しいただけます。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">複数の店舗を持っていますが対応できますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            はい、複数店舗への対応も可能です。
+            2店舗以上の場合は、まとめてご契約いただくことで
+            割引料金が適用されます。詳しくはお問い合わせの際に
+            店舗数をお知らせください。お見積もりをご提示します。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">対応できる業種・地域に制限はありますか？</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            業種・地域ともに制限はありません。
+            医療・美容・飲食・士業・小売など幅広い業種に対応しています。
+            地方エリアの場合、競合が少ないため
+            より短期間での上位達成が見込める場合もあります。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <h2 class="reveal">
+      まずは<span class="accent">無料相談</span>から<br>始めてみませんか？
+    </h2>
+    <p class="reveal">
+      現状のGoogleマップ順位・競合状況を無料で分析します。<br>
+      強引な営業は一切行いませんので、お気軽にご相談ください。
+    </p>
+    <div class="cta-btns reveal">
+      <a href="#contact" class="btn-cta-main">無料相談・お見積もりを依頼する →</a>
+      <a href="tel:0120-XXX-XXX" class="btn-cta-sub">お電話で相談する</a>
+    </div>
+    <p class="cta-note reveal">※ 相談・分析・見積もりはすべて無料です</p>
+  </div>
+</div>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal" style="display:inline-flex; color:var(--blue-400); background:rgba(96,165,250,0.1);">Contact</div>
+    <h2 class="section-title reveal" style="color:var(--white); margin-top:12px;">無料相談・お問い合わせ</h2>
+    <p class="section-sub reveal">通常24時間以内にご返信いたします</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>まずはお気軽に<br>ご相談ください</h3>
+        <p>
+          現在のGoogleマップの順位・競合状況を
+          無料で分析してお伝えします。
+          具体的な改善提案もその場でご説明します。
+        </p>
+        <div class="contact-detail">
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">◇</span>
+            <div class="contact-detail-text">
+              <strong>PHONE</strong>
+              0120-XXX-XXX（平日 9:00〜18:00）
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">◇</span>
+            <div class="contact-detail-text">
+              <strong>EMAIL</strong>
+              info@maprise.jp
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-icon">◇</span>
+            <div class="contact-detail-text">
+              <strong>LINE</strong>
+              LINE公式アカウントでもご相談いただけます
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form reveal reveal-delay-1" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>お名前 <span class="req">*</span></label>
+            <input type="text" placeholder="田中 誠一" required />
+          </div>
+          <div class="form-group">
+            <label>会社名・店舗名 <span class="req">*</span></label>
+            <input type="text" placeholder="○○クリニック" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>メールアドレス <span class="req">*</span></label>
+          <input type="email" placeholder="example@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>電話番号</label>
+          <input type="tel" placeholder="03-XXXX-XXXX" />
+        </div>
+        <div class="form-group">
+          <label>業種 <span class="req">*</span></label>
+          <select required>
+            <option value="">選択してください</option>
+            <option>医療・クリニック・歯科</option>
+            <option>整骨院・接骨院・整体</option>
+            <option>美容サロン・エステ</option>
+            <option>飲食店・カフェ</option>
+            <option>小売店・ショップ</option>
+            <option>士業・コンサルティング</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>現在の状況・お悩み</label>
+          <textarea placeholder="現在のGoogleマップ順位、集客のお悩みなどをご記入ください..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">無料相談を申し込む（完全無料）</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">📍 MapRise</div>
+        <p class="footer-desc">
+          Googleマップ上位表示の専門家として、
+          店舗オーナー様の集客をトータルサポートします。
+        </p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <h4>SERVICE</h4>
+          <a href="#what">MEOとは</a>
+          <a href="#services">サービス内容</a>
+          <a href="#results">導入実績</a>
+          <a href="#pricing">料金プラン</a>
+        </div>
+        <div class="footer-link-group">
+          <h4>INFO</h4>
+          <a href="#faq">よくある質問</a>
+          <a href="#contact">お問い合わせ</a>
+          <a href="#">会社概要</a>
+          <a href="#">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MapRise. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target);
+    const start = performance.now();
+    const duration = 1800;
+    function update(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(e * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { animateCount(e.target); countObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
+
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '送信完了！担当者よりご連絡します';
+    btn.style.background = '#10B981';
+    btn.style.color = 'white';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '無料相談を申し込む（完全無料）';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+</script>
+</body>
+</html>
